@@ -1,17 +1,17 @@
 {
     "commons": {
         "title": "Porn365 Video Adapter",
-        "version": "1.9",
-        "description": "PornViewer Adapter for porn365 site. Provides all needly resources for PornViewer."
+        "version": "2.0",
+        "description": "PornViewer Adapter for porn365 site. Provides all required resources for PornViewer."
     },
     "auto-update": {
         "url": "https://api.pornviewer.foundation/plugins/porn365"
     },
     "legal": {
         "author": "PlovDev",
-        "developer-id": "1a2b3c4d5e6f7g8h9i0g",
+        "developer-id": "1a2b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d",
         "author-page": "https://github.com/plovdev",
-        "license": "https://unlicense.org",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0",
         "homepage": "https://pornviewer.foundation/plugins/porn365"
     }
 }

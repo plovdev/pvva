@@ -1,43 +1,43 @@
 {
-  "base-url": "http://7porno365.fun",
-  "main": {
-    "supports": true,
-    "endpoint": "/${page}",
-    "main-search": {
-      "supports": true,
-      "endpoint": "/search/${user-input}/popular/${page}"
-    }
-  },
-  "models": {
-    "supports": true,
-    "endpoint": "/models/${page}",
-    "model": {
-      "supports": true,
-      "endpoint": "/models/${model-name}/${page}"
+    "base-url": "http://2porno365.vip",
+    "main": {
+        "supports": true,
+        "endpoint": "/${page}",
+        "main-search": {
+            "supports": true,
+            "endpoint": "/search/${user-input}/popular/${page}"
+        }
     },
-    "model-search": {
-      "supports": true,
-      "endpoint": "/?do=ajax&action=searchModel&model=${user-input}"
+    "models": {
+        "supports": true,
+        "endpoint": "/models/${page}",
+        "model": {
+            "supports": true,
+            "endpoint": "/models/${model-name}/${page}"
+        },
+        "model-search": {
+            "supports": true,
+            "endpoint": "/?do=ajax&action=searchModel&model=${user-input}"
+        }
+    },
+    "categories": {
+        "supports": true,
+        "endpoint": "/categories",
+        "category": {
+            "supports": true,
+            "endpoint": "/categories/${category}"
+        }
+    },
+    "video": {
+        "supports": true,
+        "endpoint": "/movie/${video-id}"
+    },
+    "mirrors": {
+        "supports": true,
+        "urls": [
+            "http://1porno365.vip",
+            "http://3porno365.vip",
+            "http://4porno365.vip"
+        ]
     }
-  },
-  "categories": {
-    "supports": true,
-    "endpoint": "/categories",
-    "category": {
-      "supports": true,
-      "endpoint": "/categories/${category}"
-    }
-  },
-  "video": {
-    "supports": true,
-    "endpoint": "/movie/${video-id}"
-  },
-  "mirrors": {
-    "supports": true,
-    "urls": [
-      "http://6porno365.fun",
-      "http://8porno365.fun",
-      "http://9porno365.fun"
-    ]
-  }
 }
