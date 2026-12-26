@@ -17,11 +17,12 @@ public final class PVVAWriterHelper {
         buffer.put(header.getVersion());
         buffer.put(header.getFlag());
         buffer.putInt(header.getBuildId());
+        buffer.put(header.getSystemPluginId());
 
         buffer.put(header.getIdlength());
         buffer.putInt(header.getMinAppVersion());
         buffer.putInt(header.getMaxAppVersion());
-        buffer.putInt(PVVAHeader.ABS_HEADER_SIZE + header.getIdlength());
+        buffer.putInt(PVVAHeader.HEADER_SIZE + header.getIdlength());
         buffer.put(header.getPluginId().getBytes(StandardCharsets.US_ASCII));
 
         return buffer.flip();

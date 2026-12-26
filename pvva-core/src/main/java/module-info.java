@@ -3,6 +3,7 @@ module pvva.core {
     requires org.jetbrains.annotations;
     requires org.jspecify;
     requires org.slf4j;
+    requires java.xml.crypto;
 
     exports org.plovdev.pvva.models.chunks;
     exports org.plovdev.pvva.models.configs.httpconfig;

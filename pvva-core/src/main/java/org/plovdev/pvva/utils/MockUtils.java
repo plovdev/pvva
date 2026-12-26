@@ -149,7 +149,7 @@ public class MockUtils {
 
     @Contract(" -> new")
     public static @NonNull PVVAHost mockPVVAHost() {
-        return new PVVAHost(new PVVAHeader((byte) 0, (byte) 0, 0, (byte) 0, -1, -1, 0, ""),
+        return new PVVAHost(new PVVAHeader((byte) 22, (byte) 0, 0, new byte[32], (byte) 0, -1, -1, 0, ""),
                 new EntriesOffsetTable((short) 0, (byte) 0, Map.of()),
                 PluginJsonTransformer.ofJson(mockPluginJson()), ResourceConfigTransformer.ofJson(mockResourceConfig()),
                 HttpConfigTransformer.ofJson(mockHttpConfig()), new MainParser(mockMainParser()), Map.of(), new byte[64]);

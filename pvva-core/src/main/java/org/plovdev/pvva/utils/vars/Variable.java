@@ -9,7 +9,8 @@ public enum Variable {
     CATEGORY("category"),
     MODEL_NAME("model-name"),
     VIDEO_ID("video-id"),
-    PAGE("page");
+    PAGE("page"),
+    TIME("current-time");
 
     public static @NonNull Variable ofName(String name) {
         for (Variable variable : values()) {

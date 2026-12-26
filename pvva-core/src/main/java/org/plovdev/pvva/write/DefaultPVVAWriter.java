@@ -55,7 +55,7 @@ public class DefaultPVVAWriter implements PVVAWriter {
 
     @Contract(pure = true)
     private void writeOffsetTable(@NonNull PVVAHeader header, @NonNull WritablePVVAHost host) throws IOException {
-        int tableOffset = PVVAHeader.ABS_HEADER_SIZE + header.getIdlength();
+        int tableOffset = PVVAHeader.HEADER_SIZE + header.getIdlength();
         int tableBytesWritten = pvvaWriter.write(PVVAWriterHelper.prepareOffsetTableBuffer(tableOffset, host.chunkMap()));
         log.debug("Offset table bytes written: {}", tableBytesWritten);
     }

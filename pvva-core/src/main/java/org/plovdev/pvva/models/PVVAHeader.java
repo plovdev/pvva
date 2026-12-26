@@ -5,23 +5,24 @@ import java.nio.charset.StandardCharsets;
 public final class PVVAHeader {
     public static final String MAGIC_NUMBER = "PVVA";
     public static final byte[] MAGIC_NUMBER_BYTES = MAGIC_NUMBER.getBytes(StandardCharsets.US_ASCII);
-    public static final int HEADER_SIZE = 19;
+    public static final int HEADER_SIZE = 55;
     public static final int SIGN_SIZE = 64;
-    public static final int ABS_HEADER_SIZE = MAGIC_NUMBER.length() + HEADER_SIZE;
 
     private byte version;
     private byte flag;
     private int buildId;
+    private byte[] systemPluginId;
     private byte idlength;
     private int minAppVersion;
     private int maxAppVersion;
     public int tableOffset;
     private String pluginId;
 
-    public PVVAHeader(byte version, byte flag, int buildId, byte idlength, int minAppVersion, int maxAppVersion, int tableOffset, String pluginId) {
+    public PVVAHeader(byte version, byte flag, int buildId, byte[] systemPluginId, byte idlength, int minAppVersion, int maxAppVersion, int tableOffset, String pluginId) {
         this.version = version;
         this.flag = flag;
         this.buildId = buildId;
+        this.systemPluginId = systemPluginId;
         this.idlength = idlength;
         this.minAppVersion = minAppVersion;
         this.maxAppVersion = maxAppVersion;
@@ -54,6 +55,14 @@ public final class PVVAHeader {
 
     public void setBuildId(int buildId) {
         this.buildId = buildId;
+    }
+
+    public byte[] getSystemPluginId() {
+        return systemPluginId;
+    }
+
+    public void setSystemPluginId(byte[] systemPluginId) {
+        this.systemPluginId = systemPluginId;
     }
 
     public byte getIdlength() {

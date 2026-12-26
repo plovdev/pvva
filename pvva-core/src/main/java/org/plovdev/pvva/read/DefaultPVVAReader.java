@@ -32,7 +32,7 @@ import static org.plovdev.pvva.models.PVVAHeader.SIGN_SIZE;
 
 public class DefaultPVVAReader implements PVVAReader {
     private static final Logger log = LoggerFactory.getLogger(DefaultPVVAReader.class);
-    private static final byte SUPPORTED_VERSION = 2;
+    private static final byte SUPPORTED_VERSION = 22;
     private static final byte SUPPORTED_FLAG = 0;
 
     private final FileChannel pvvaReader;

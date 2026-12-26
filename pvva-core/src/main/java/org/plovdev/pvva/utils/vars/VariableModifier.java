@@ -10,7 +10,8 @@ public interface VariableModifier {
         TO_UPPER_CASE("TO_UPP"),
         TO_LOWER_CASE("TO_LOW"),
         REPLACE("REPL"),
-        SUBSTRING("SSTR");
+        SUBSTRING("SSTR"),
+        HASH("HASH");
 
         public static @NonNull Modifier getByName(String name) {
             for (Modifier modifer : values()) {

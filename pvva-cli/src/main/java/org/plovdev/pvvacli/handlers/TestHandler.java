@@ -16,6 +16,7 @@ import org.plovdev.pvva.transforms.HttpConfigTransformer;
 import org.plovdev.pvva.transforms.PluginJsonTransformer;
 import org.plovdev.pvva.transforms.ResourceConfigTransformer;
 import org.plovdev.pvva.transforms.parser.ParserTransformer;
+import org.plovdev.pvva.utils.MockUtils;
 import org.plovdev.pvvacli.PvvaPaths;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,7 +28,7 @@ public class TestHandler extends CommandHandler {
 
     @Command("test")
     void test(CommandInfo info) {
-        PVVAHeader header = new PVVAHeader((byte) 2, (byte) 0, 0, (byte) 0, 0, 0, 0, "");
+        PVVAHeader header = MockUtils.mockPVVAHost().header();
 
         PluginJson pluginJson = PluginJsonTransformer.ofJson(PvvaPaths.allString(PvvaPaths.PLUGIN_JSON));
         ResourceConfig resourceConfig = ResourceConfigTransformer.ofJson(PvvaPaths.allString(PvvaPaths.RESOURCE_CONFIG));

@@ -1,9 +1,11 @@
 package org.plovdev.pvva.utils.vars;
 
 import org.jspecify.annotations.NonNull;
+import org.plovdev.pvva.utils.DataUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -71,7 +73,9 @@ public final class VariableHandler {
             case TO_UPPER_CASE -> String::toUpperCase;
             case TO_LOWER_CASE -> String::toLowerCase;
             case REPLACE -> s -> s.replace(modParams[0].trim(), modParams[1].trim());
-            case SUBSTRING -> s -> s.substring(Integer.parseInt(modParams[0].trim()), Integer.parseInt(modParams[1].trim()));
+            case SUBSTRING ->
+                    s -> s.substring(Integer.parseInt(modParams[0].trim()), Integer.parseInt(modParams[1].trim()));
+            case HASH -> s -> DataUtils.hashBytes(s.getBytes(StandardCharsets.UTF_8), modParams[0]);
         };
     }
 }

@@ -32,6 +32,8 @@ public final class PVVAReaderHelper {
         byte version = buffer.get();
         byte flag = buffer.get();
         int buildId = buffer.getInt();
+        byte[] systemPluginId = new byte[32];
+        buffer.get(systemPluginId);
 
         byte idLength = buffer.get();
         int minAppVersion = buffer.getInt();
@@ -48,7 +50,7 @@ public final class PVVAReaderHelper {
         idBuffer.get(plugId);
         String pluginId = new String(plugId, StandardCharsets.US_ASCII);
 
-        return new PVVAHeader(version, flag, buildId, idLength, minAppVersion, maxAppVersion, tableOffset, pluginId);
+        return new PVVAHeader(version, flag, buildId, systemPluginId, idLength, minAppVersion, maxAppVersion, tableOffset, pluginId);
     }
 
     public static @NonNull Map<String, TableEntry> readTableEntries(short tableSize, @NonNull FileChannel pvvaReader) throws IOException {

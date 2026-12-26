@@ -100,7 +100,7 @@ public class PvvaToolsHandler extends CommandHandler {
             Files.writeString(outputDir.resolve(PvvaPaths.HTTP_CONFIG), MockUtils.mockHttpConfig());
             Files.writeString(outputDir.resolve(PvvaPaths.MAIN_PARSER), MockUtils.mockMainParser());
 
-            PVVAHeader mockHeader = new PVVAHeader((byte) 2, (byte) 0, VersionUtils.generateBuildId(), (byte) 0, 20000, 30000, 0, "");
+            PVVAHeader mockHeader = new PVVAHeader((byte) 22, (byte) 0, VersionUtils.generateBuildId(), new byte[32], (byte) 0, 20000, 30000, 0, "");
             BuildXmlOutUtils.restoreBuildXml(mockHeader, outputDir.resolve(PvvaPaths.BUILD_XML));
 
             System.out.println("Pvva project generated.");

@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class ByteArrayPVVAReader implements PVVAReader {
     private static final Logger log = LoggerFactory.getLogger(ByteArrayPVVAReader.class);
-    private static final byte SUPPORTED_VERSION = 2;
+    private static final byte SUPPORTED_VERSION = 22;
     private static final byte SUPPORTED_FLAG = 0;
 
     private final ByteBuffer pvvaReader;
@@ -101,6 +101,8 @@ public class ByteArrayPVVAReader implements PVVAReader {
         byte version = pvvaReader.get();
         byte flag = pvvaReader.get();
         int buildId = pvvaReader.getInt();
+        byte[] systemPluginId = new byte[32];
+        pvvaReader.get(systemPluginId);
 
         byte idLength = pvvaReader.get();
         int minAppVersion = pvvaReader.getInt();
@@ -111,7 +113,7 @@ public class ByteArrayPVVAReader implements PVVAReader {
         pvvaReader.get(pluginIdBytes);
         String pluginId = new String(pluginIdBytes, StandardCharsets.US_ASCII);
 
-        return new PVVAHeader(version, flag, buildId, idLength, minAppVersion, maxAppVersion, tableOffset, pluginId);
+        return new PVVAHeader(version, flag, buildId, systemPluginId, idLength, minAppVersion, maxAppVersion, tableOffset, pluginId);
     }
 
     @Override
@@ -126,7 +128,6 @@ public class ByteArrayPVVAReader implements PVVAReader {
             tableOffset = readedHeader.get().getTableOffset();
         } else {
             if (checkMagic()) {
-                log.debug("Header not parsed, read table offset from file.");
                 int tableOffsetField = PVVAHeader.HEADER_SIZE;
                 pvvaReader.position(tableOffsetField);
                 tableOffset = pvvaReader.getInt();

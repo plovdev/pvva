@@ -1,8 +1,10 @@
-# .PVVA Format Description
+# PVVA Format Description
 
 **PVVA** - PornViewer Video Adapter.
 Бинарный формат, который представляет плагин для парсинга сайтов-источников
 для [PornViewer](https://pornviewer.foundation).
+
+### Version 2.2
 
 Основная структура файла - `.json` конфиги и `.lua` скрипты.
 
@@ -29,15 +31,15 @@ BODY:
 - `/configs`
     - `resource-config.json`
     - `other configs(http-config.json, captcha-config.json, etc.)`
-- `/sscripts`
-    - `main-parser.parser`
-    - `other .parser` files, which should be included in build
+- `/scripts`
+    - `main-parser.lua`
+    - `other .lua` files, which should be included in build
 - `/resources`
     - user files. Should be included into build in build.xml <include> section.
 
 ## Детальный разбор структуры
 
-### HEADER 23 bytes:
+### HEADER 55 bytes:
 
 Заголовок генерируется из `build.xml` файла, и файлов проекта.
 
@@ -49,6 +51,7 @@ BODY:
 File version                                              // 1byte
 File flag                                                 // 1byte
 Build ID                                                  // 4bytes
+System Plugin ID                                          // 32bytes
 
 plugin id length                                          // 1byte
 MIN_APP_SUPPORTED_VERSION                                 // 4bytes
@@ -74,7 +77,7 @@ plugin-json                                               // chunk
 // other requires chunks
 
 -------------
-CHUNK-CONTENT(compressed by zlib)                  // nbytes
+CHUNK-CONTENT(compressed by zlib)                         // nbytes
 -------------
 Plugin signature                                          // 64bytes
 ```
@@ -85,11 +88,13 @@ Plugin signature                                          // 64bytes
 `File flag` - модификация/возможности данного плагина.
 Существуют следующие флаги:
 
-1. `0` - Стандартный плагин. Содержит в себе только .json и .parser файлы. Подходит для безопасного публичного
+1. `0` - Стандартный плагин. Содержит в себе только .json и .lua файлы. Подходит для безопасного публичного
    распространения
 
 `Build ID` - id сборки плагина. Необходима для проверки версий в автообновлениях.
 Current BuildID < Available BuildID ? load update : not load update.
+
+`System Plugin ID` - системный и уникальный ID плагина, SHA256 хеш от pluginId + '\u0000' + developer Id
 
 `MIN/MAX_APP_SUPPORTED_VERSION` - минимальная и максимальная версия приложения, в пределах которой плагин будет работать
 отлично.
@@ -108,7 +113,7 @@ Current BuildID < Available BuildID ? load update : not load update.
 
 - `table size(2 bytes)` - размер тела таблицы.
 - `entries count(1 byte)` - количество записей в BODY.
-  Таблица может вмещать только 128 записей для быстрого доступа.
+  Таблица может вмещать только 127 записей для быстрого доступа.
   Если по какой то причине ваш плагин содержит больше записей, то в таблицу запишутся только первые 127 записей.
 
 Тело(Список записей)
@@ -132,7 +137,7 @@ Current BuildID < Available BuildID ? load update : not load update.
     - `url` - URL endpoint для проверки плагина.
 3. Блок legal(Дополнительный) - лицензия, автор, и ссылки.
     - `author` - Имя автора плагина.
-    - `developerId` - Уникальный id разработчика. Обязательное поле в блоке legal.
+    - `developerId` - Уникальный id разработчика. **Обязательное** поле в блоке legal.
     - `author-page` - страница разработчика плагина.
     - `license` - url лицензии плагина.
     - `homepage` - домашняя страница плагина. Обычно ссылка на исходный код.

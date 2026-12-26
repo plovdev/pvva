@@ -6,6 +6,9 @@ import org.plovdev.commaidle.commands.CommandInfo;
 import org.plovdev.commaidle.commands.handlers.CommandHandler;
 import org.plovdev.pvva.models.PVVAHeader;
 import org.plovdev.pvva.models.WritablePVVAHost;
+import org.plovdev.pvva.models.chunks.Chunk;
+import org.plovdev.pvva.transforms.PluginJsonTransformer;
+import org.plovdev.pvva.utils.DataUtils;
 import org.plovdev.pvva.utils.VersionUtils;
 import org.plovdev.pvva.write.DefaultPVVAWriter;
 import org.plovdev.pvva.write.PVVAWriter;
@@ -23,6 +26,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Map;
 import java.util.Objects;
 
 public class BuildHandler extends CommandHandler {
@@ -44,12 +48,16 @@ public class BuildHandler extends CommandHandler {
             }
         }
 
-        String pluginId = buildXml.getPluginId();
-        byte pluginIdLength = (byte) pluginId.length();
-        int tableOffset = PVVAHeader.ABS_HEADER_SIZE + pluginIdLength;
+        Map<String, Chunk> chunkMap = BuildHandlerHelper.findProjectChunks(buildXml);
 
-        PVVAHeader header = new PVVAHeader((byte) 2, (byte) 0, VersionUtils.generateBuildId(), pluginIdLength, VersionUtils.versionToInt(buildXml.getMinAppVersion()), VersionUtils.versionToInt(buildXml.getMaxAppVersion()), tableOffset, pluginId);
-        WritablePVVAHost host = new WritablePVVAHost(Objects.requireNonNull(header), BuildHandlerHelper.findProjectChunks(buildXml));
+        String pluginId = buildXml.getPluginId();
+        String developerId = PluginJsonTransformer.ofJson(PvvaPaths.allString(PvvaPaths.PLUGIN_JSON)).developerId();
+        byte pluginIdLength = (byte) pluginId.length();
+        int tableOffset = PVVAHeader.HEADER_SIZE + pluginIdLength;
+
+        byte[] systemPluginId = DataUtils.parseHex(DataUtils.getSystemPluginId(pluginId, developerId));
+        PVVAHeader header = new PVVAHeader((byte) 22, (byte) 0, VersionUtils.generateBuildId(), systemPluginId, pluginIdLength, VersionUtils.versionToInt(buildXml.getMinAppVersion()), VersionUtils.versionToInt(buildXml.getMaxAppVersion()), tableOffset, pluginId);
+        WritablePVVAHost host = new WritablePVVAHost(Objects.requireNonNull(header), chunkMap);
 
         prepareBuildsOut();
         try (PVVAWriter writer = new DefaultPVVAWriter(pvvaOut)) {

@@ -7,7 +7,7 @@ import org.plovdev.commaidle.commands.handlers.CommandHandler;
 public class UtilCommandsHandler extends CommandHandler {
     @Command("version")
     void version(CommandInfo info) {
-        System.out.println("PVVA-CLI version 2.1; build 2026w9.\nSupport only '2' format version.");
+        System.out.println("PVVA-CLI version 2.2; build 2027w0.\nSupport only '2' format version.");
     }
 
     @Command("help")
