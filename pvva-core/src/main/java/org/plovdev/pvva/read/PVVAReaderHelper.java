@@ -22,10 +22,11 @@ public final class PVVAReaderHelper {
     }
 
     public static @NonNull PVVAHeader fillHeaderFromBuffer(@NonNull FileChannel pvvaReader) throws IOException {
-        ByteBuffer buffer = ByteBuffer.allocate(HEADER_SIZE);
+        int realBufferSize = HEADER_SIZE - 4;
+        ByteBuffer buffer = ByteBuffer.allocate(realBufferSize);
         int readBuffer = pvvaReader.read(buffer);
-        if (readBuffer != HEADER_SIZE) {
-            throw new IllegalStateException("Invalid header bytes read: " + readBuffer + "/" + HEADER_SIZE);
+        if (readBuffer != realBufferSize) {
+            throw new IllegalStateException("Invalid header bytes read: " + readBuffer + "/" + readBuffer);
         }
 
         buffer.flip();
